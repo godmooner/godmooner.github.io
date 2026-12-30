@@ -227,7 +227,8 @@ $('gs').innerHTML=[...'rrrrrrrrrrrrgrryyggyryyggrrrrrrrrrrrrrrrrrrryyyyyyyyyygyr
 
 // 카드를 누르면 상세가 열린다. 뒤로 가기와 Esc로 닫힌다
 const ids=[...document.querySelectorAll('dialog')].map(d=>d.id),cur=()=>document.querySelector('dialog[open]');
-const hist=(f,h)=>{try{history[f]({},'',h)}catch(e){}};
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+const hist=(f,h)=>{try{history[f]({},'',location.origin+location.pathname+location.search+h)}catch(e){}};
 const open=(id,from)=>{const c=cur();if(c)c.close();const d=$(id);d.classList.remove('grow');if(from&&!still){const r=from.getBoundingClientRect();d.style.setProperty('--clip',`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 32px)`);d.classList.add('grow')}document.documentElement.style.overflow='hidden';d.showModal();d.tabIndex=-1;d.focus();d.scrollTop=0;d.querySelectorAll('video').forEach(q=>still||q.play().catch(()=>{}))};
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{hist(cur()?'replaceState':'pushState','#'+b.dataset.open);open(b.dataset.open,b.classList.contains('card')?b:null)});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>cur().close());
